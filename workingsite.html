@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+<script>document.documentElement.classList.add('js')</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,12 +46,96 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
   .site-nav.open{flex-wrap:wrap!important}
   .site-nav.open .navlinks{display:flex!important}
 }
+
+/* ---------- Shape: rounded, softer surfaces ---------- */
+:root{--ease:cubic-bezier(.22,1,.36,1);--r-lg:18px;--r-md:14px}
+.card{background:#FFFFFF;border:1px solid #E5E2DB;border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s var(--ease)}
+.card:hover{transform:translateY(-6px);border-color:#D4D9E1;box-shadow:0 22px 44px -22px rgba(31,58,95,.35)}
+.card .shot{transition:background-color .5s var(--ease)}
+.card:hover .shot{background:#DFE5EC}
+.card .shot img{transition:transform .9s var(--ease)}
+.card:hover .shot img{transform:scale(1.04)}
+figure .shot{border-radius:var(--r-md)}
+.stat{background:#FFFFFF;border:1px solid #E5E2DB;border-radius:var(--r-lg);padding:26px 28px;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.stat:hover{transform:translateY(-3px);box-shadow:0 16px 32px -20px rgba(31,58,95,.3)}
+.contact{background:#1F3A5F;color:#FFFFFF;margin:88px auto 24px;max-width:1240px;border-radius:28px;overflow:hidden;position:relative}
+@media (max-width:1288px){.contact{margin:88px 24px 24px}}
+@media (max-width:640px){.contact{margin:64px 12px 12px;border-radius:22px}}
+.contact::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.12),rgba(255,255,255,0) 70%);pointer-events:none}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-color .35s,color .35s,border-color .35s}
+.btn .arrow{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover .arrow{transform:translateX(4px)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid #1F3A5F;outline-offset:3px}
+.btn-primary{background:#1F3A5F;color:#FFFFFF}
+.btn-primary:hover{background:#14263F;color:#FFFFFF;box-shadow:0 12px 24px -12px rgba(20,38,63,.6)}
+.btn-ghost{border:1px solid #1F3A5F;color:#1F3A5F}
+.btn-ghost:hover{background:#1F3A5F;color:#FFFFFF}
+.btn-light{background:#FFFFFF;color:#1F3A5F}
+.btn-light:hover{color:#14263F;box-shadow:0 12px 24px -12px rgba(0,0,0,.45)}
+.btn-light:focus-visible{outline-color:#FFFFFF}
+
+/* ---------- Sticky header, progress, active link ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(247,246,243,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.site-header.scrolled{border-bottom-color:#E5E2DB;box-shadow:0 8px 24px -18px rgba(31,41,51,.35)}
+.site-nav{transition:padding .35s var(--ease)}
+@media (min-width:721px){.site-header.scrolled .site-nav{padding-top:12px!important;padding-bottom:12px!important}}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:#1F3A5F;transform-origin:0 50%;transform:scaleX(0)}
+.navlinks a{position:relative;transition:color .25s}
+.navlinks a:hover,.navlinks a.active{color:#1F2933!important}
+@media (min-width:721px){
+  .navlinks a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;background:#1F3A5F;border-radius:2px;
+    transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+  .navlinks a:hover::after,.navlinks a.active::after{transform:scaleX(1)}
+}
+[id]{scroll-margin-top:72px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative}
+.hero>*:not(.hero-glow){position:relative}
+.hero-glow{position:absolute;z-index:0;inset:-40px 0 0 auto;width:min(620px,70vw);height:520px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(31,58,95,.13),rgba(31,58,95,0));filter:blur(10px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,40px) scale(1.08)}100%{transform:translate(-20px,-20px) scale(.96)}}
+.js .hero-in{opacity:0;transform:translateY(16px);animation:rise .9s var(--ease) forwards;animation-delay:var(--d,0ms)}
+.hero-title .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise .9s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ---------- Scroll reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--rd,0ms)}
+.js .reveal.in{opacity:1;transform:none}
+.js .card.reveal.in{transition:opacity .9s var(--ease),transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s var(--ease);transition-delay:var(--rd,0ms),0ms,0ms,0ms}
+.js .card.reveal.in:hover{transform:translateY(-6px)}
+.js .stat.reveal.in{transition:opacity .9s var(--ease),transform .5s var(--ease),box-shadow .5s var(--ease);transition-delay:var(--rd,0ms),0ms,0ms}
+.js .stat.reveal.in:hover{transform:translateY(-3px)}
+
+/* Experience timeline */
+.xp{position:relative}
+.js .xp.reveal,.xp{transition:opacity .9s var(--ease) var(--rd,0ms),transform .9s var(--ease) var(--rd,0ms),background-color .35s,padding-left .45s var(--ease)}
+.xp:hover{background:#FFFFFF;padding-left:16px!important}
+.xp::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:#1F3A5F;transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.xp:hover::before{transform:scaleX(1)}
+.rec,.js .rec.reveal{transition:opacity .9s var(--ease) var(--rd,0ms),transform .9s var(--ease) var(--rd,0ms),padding-left .4s var(--ease)}
+.rec:hover{padding-left:10px!important}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal,.js .hero-in,.hero-title .w{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1F2933; background: #F7F6F3; min-height: 100vh">
 
-<header style="border-bottom: 1px solid #D9D6CF">
+<header class="site-header">
+<div class="progress" aria-hidden="true"></div>
 <nav class="site-nav" aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
 <a class="brand" href="#top" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 600; letter-spacing: 0.12em; color: #1F2933; text-decoration: none">RAYMOND SOTO</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks">MENU</button>
@@ -63,22 +148,23 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
 </nav>
 </header>
 
-<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 88px">
-<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 0.24em; color: #6B7280">GAME DEVELOPMENT OPERATIONS &amp; PROGRAM LEADERSHIP</p>
-<h1 style="margin: 0; max-width: 900px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 68px; line-height: 1.05; color: #1F2933">I turn creative ambition into games, products and teams that ship.</h1>
-<p style="margin: 28px 0 0; max-width: 680px; font-size: 19px; line-height: 1.6; color: #4B5563">Game artist turned operations leader. Co-founder and COO of Loric Games, and former Senior Director of Emerging Technology at USA TODAY, where I helped build award-winning immersive journalism.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px">
-<a href="#work" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; background: #1F3A5F; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500">See selected work</a>
-<a href="#contact" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border: 1px solid #1F3A5F; color: #1F3A5F; text-decoration: none; font-size: 15px; font-weight: 500">Get in touch</a>
+<section id="top" class="hero" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 88px">
+<div class="hero-glow" aria-hidden="true"></div>
+<p class="hero-in" style="--d:0ms; margin: 0 0 20px; font-size: 13px; letter-spacing: 0.24em; color: #6B7280">GAME DEVELOPMENT OPERATIONS &amp; PROGRAM LEADERSHIP</p>
+<h1 class="hero-title" style="margin: 0; max-width: 900px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 68px; line-height: 1.05; color: #1F2933">I turn creative ambition into games, products and teams that ship.</h1>
+<p class="hero-in" style="--d:700ms; margin: 28px 0 0; max-width: 680px; font-size: 19px; line-height: 1.6; color: #4B5563">Game artist turned operations leader. Co-founder and COO of Loric Games, and former Senior Director of Emerging Technology at USA TODAY, where I helped build award-winning immersive journalism.</p>
+<div class="hero-in" style="--d:850ms; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px">
+<a class="btn btn-primary" href="#work">See selected work <span class="arrow" aria-hidden="true">→</span></a>
+<a class="btn btn-ghost" href="#contact">Get in touch</a>
 </div>
 </section>
 
-<section style="border-top: 1px solid #D9D6CF; border-bottom: 1px solid #D9D6CF; background: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
-<div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #1F3A5F">15+ years</div><div style="font-size: 14px; color: #4B5563; margin-top: 4px">in games, from art to operations</div></div>
-<div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #1F3A5F">25 people</div><div style="font-size: 14px; color: #4B5563; margin-top: 4px">studio grown from an idea</div></div>
-<div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #1F3A5F">Pulitzer Prize</div><div style="font-size: 14px; color: #4B5563; margin-top: 4px">executive team behind The Wall</div></div>
-<div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #1F3A5F">20+ talks</div><div style="font-size: 14px; color: #4B5563; margin-top: 4px">including SXSW and the UN in Geneva</div></div>
+<section aria-label="Highlights">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+<div class="stat"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #1F3A5F"><span class="count" data-to="15">15</span>+ years</div><div style="font-size: 14px; color: #4B5563; margin-top: 4px">in games, from art to operations</div></div>
+<div class="stat"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #1F3A5F"><span class="count" data-to="25">25</span> people</div><div style="font-size: 14px; color: #4B5563; margin-top: 4px">studio grown from an idea</div></div>
+<div class="stat"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #1F3A5F">Pulitzer Prize</div><div style="font-size: 14px; color: #4B5563; margin-top: 4px">executive team behind The Wall</div></div>
+<div class="stat"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #1F3A5F"><span class="count" data-to="20">20</span>+ talks</div><div style="font-size: 14px; color: #4B5563; margin-top: 4px">including SXSW and the UN in Geneva</div></div>
 </div>
 </section>
 
@@ -87,7 +173,7 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
 <h2 style="margin: 0 0 48px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 44px; color: #1F2933">Decisions, teams and what shipped</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 32px">
 
-<article style="background: #FFFFFF; border: 1px solid #E5E2DB; display: flex; flex-direction: column">
+<article class="card">
 <div class="shot empty"><span>GAME SCREENSHOT</span></div>
 <div style="padding: 26px 26px 30px; display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 12px; letter-spacing: 0.16em; color: #6B7280">LORIC GAMES · 2022–PRESENT</div>
@@ -98,7 +184,7 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
 </div>
 </article>
 
-<article style="background: #FFFFFF; border: 1px solid #E5E2DB; display: flex; flex-direction: column">
+<article class="card">
 <div class="shot empty"><span>PROJECT IMAGE</span></div>
 <div style="padding: 26px 26px 30px; display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 12px; letter-spacing: 0.16em; color: #6B7280">USA TODAY NETWORK · 2018</div>
@@ -109,7 +195,7 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
 </div>
 </article>
 
-<article style="background: #FFFFFF; border: 1px solid #E5E2DB; display: flex; flex-direction: column">
+<article class="card">
 <div class="shot empty"><span>APP SCREENSHOT</span></div>
 <div style="padding: 26px 26px 30px; display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 12px; letter-spacing: 0.16em; color: #6B7280">USA TODAY × FLORIDA TODAY</div>
@@ -120,7 +206,7 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
 </div>
 </article>
 
-<article style="background: #FFFFFF; border: 1px solid #E5E2DB; display: flex; flex-direction: column">
+<article class="card">
 <div class="shot empty"><span>FRAMEWORK IMAGE</span></div>
 <div style="padding: 26px 26px 30px; display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 12px; letter-spacing: 0.16em; color: #6B7280">USA TODAY NETWORK</div>
@@ -131,7 +217,7 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
 </div>
 </article>
 
-<article style="background: #FFFFFF; border: 1px solid #E5E2DB; display: flex; flex-direction: column">
+<article class="card">
 <div class="shot empty"><span>PROJECT IMAGE</span></div>
 <div style="padding: 26px 26px 30px; display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 12px; letter-spacing: 0.16em; color: #6B7280">USA TODAY NETWORK · 2015–2019</div>
@@ -142,7 +228,7 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
 </div>
 </article>
 
-<article style="background: #FFFFFF; border: 1px solid #E5E2DB; display: flex; flex-direction: column">
+<article class="card">
 <div class="shot empty"><span>GAME ART</span></div>
 <div style="padding: 26px 26px 30px; display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 12px; letter-spacing: 0.16em; color: #6B7280">EA / MYTHIC · NCSOFT / PARAGON</div>
@@ -161,7 +247,7 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
 <h2 style="margin: 0 0 40px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 44px; color: #1F2933">From the art team to the operating seat</h2>
 <div style="display: flex; flex-direction: column; border-top: 1px solid #D9D6CF">
 
-<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 26px 0; border-bottom: 1px solid #D9D6CF">
+<div class="xp" style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 26px 0; border-bottom: 1px solid #D9D6CF">
 <div style="flex: 0 0 160px; font-size: 14px; letter-spacing: 0.08em; color: #6B7280; padding-top: 6px">2022 – PRESENT</div>
 <div style="flex: 999 1 480px; min-width: 0">
 <div style="font-size: 13px; letter-spacing: 0.18em; font-weight: 600; color: #1F2933">LORIC GAMES</div>
@@ -170,7 +256,7 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
 </div>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 26px 0; border-bottom: 1px solid #D9D6CF">
+<div class="xp" style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 26px 0; border-bottom: 1px solid #D9D6CF">
 <div style="flex: 0 0 160px; font-size: 14px; letter-spacing: 0.08em; color: #6B7280; padding-top: 6px">2014 – 2022</div>
 <div style="flex: 999 1 480px; min-width: 0">
 <div style="font-size: 13px; letter-spacing: 0.18em; font-weight: 600; color: #1F2933">USA TODAY / GANNETT</div>
@@ -179,7 +265,7 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
 </div>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 26px 0; border-bottom: 1px solid #D9D6CF">
+<div class="xp" style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 26px 0; border-bottom: 1px solid #D9D6CF">
 <div style="flex: 0 0 160px; font-size: 14px; letter-spacing: 0.08em; color: #6B7280; padding-top: 6px">2011 – 2014</div>
 <div style="flex: 999 1 480px; min-width: 0">
 <div style="font-size: 13px; letter-spacing: 0.18em; font-weight: 600; color: #1F2933">ELECTRONIC ARTS / MYTHIC ENTERTAINMENT</div>
@@ -188,7 +274,7 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
 </div>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 26px 0; border-bottom: 1px solid #D9D6CF">
+<div class="xp" style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 26px 0; border-bottom: 1px solid #D9D6CF">
 <div style="flex: 0 0 160px; font-size: 14px; letter-spacing: 0.08em; color: #6B7280; padding-top: 6px">2010 – 2011</div>
 <div style="flex: 999 1 480px; min-width: 0">
 <div style="font-size: 13px; letter-spacing: 0.18em; font-weight: 600; color: #1F2933">NCSOFT / PARAGON STUDIOS</div>
@@ -197,7 +283,7 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
 </div>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 26px 0; border-bottom: 1px solid #D9D6CF">
+<div class="xp" style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 26px 0; border-bottom: 1px solid #D9D6CF">
 <div style="flex: 0 0 160px; font-size: 14px; letter-spacing: 0.08em; color: #6B7280; padding-top: 6px">2005 – 2010</div>
 <div style="flex: 999 1 480px; min-width: 0">
 <div style="font-size: 13px; letter-spacing: 0.18em; font-weight: 600; color: #1F2933">ELECTRONIC ARTS / MYTHIC ENTERTAINMENT</div>
@@ -206,7 +292,7 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
 </div>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 26px 0; border-bottom: 1px solid #D9D6CF">
+<div class="xp" style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 26px 0; border-bottom: 1px solid #D9D6CF">
 <div style="flex: 0 0 160px; font-size: 14px; letter-spacing: 0.08em; color: #6B7280; padding-top: 6px">2003 – 2005</div>
 <div style="flex: 999 1 480px; min-width: 0">
 <div style="font-size: 13px; letter-spacing: 0.18em; font-weight: 600; color: #1F2933">DYNAMIC ANIMATION SYSTEMS</div>
@@ -229,17 +315,17 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
 <p style="margin: 0 0 12px; font-size: 13px; letter-spacing: 0.24em; color: #6B7280">SPEAKING &amp; RECOGNITION</p>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
 
-<li style="padding: 14px 0; border-bottom: 1px solid #D9D6CF; font-size: 15px; line-height: 1.5; color: #374151"><strong style="color: #1F2933">Pulitzer Prize</strong> — Explanatory Reporting, The Wall (contributor, 2018)</li>
+<li class="rec" style="padding: 14px 0; border-bottom: 1px solid #D9D6CF; font-size: 15px; line-height: 1.5; color: #374151"><strong style="color: #1F2933">Pulitzer Prize</strong> — Explanatory Reporting, The Wall (contributor, 2018)</li>
 
-<li style="padding: 14px 0; border-bottom: 1px solid #D9D6CF; font-size: 15px; line-height: 1.5; color: #374151"><strong style="color: #1F2933">Edward R. Murrow Awards</strong> — Poisoned Cities (2019), Harvest of Change (2015)</li>
+<li class="rec" style="padding: 14px 0; border-bottom: 1px solid #D9D6CF; font-size: 15px; line-height: 1.5; color: #374151"><strong style="color: #1F2933">Edward R. Murrow Awards</strong> — Poisoned Cities (2019), Harvest of Change (2015)</li>
 
-<li style="padding: 14px 0; border-bottom: 1px solid #D9D6CF; font-size: 15px; line-height: 1.5; color: #374151"><strong style="color: #1F2933">Fast Company</strong> — USA TODAY NETWORK #4 in VR/AR, Most Innovative Companies (2019)</li>
+<li class="rec" style="padding: 14px 0; border-bottom: 1px solid #D9D6CF; font-size: 15px; line-height: 1.5; color: #374151"><strong style="color: #1F2933">Fast Company</strong> — USA TODAY NETWORK #4 in VR/AR, Most Innovative Companies (2019)</li>
 
-<li style="padding: 14px 0; border-bottom: 1px solid #D9D6CF; font-size: 15px; line-height: 1.5; color: #374151"><strong style="color: #1F2933">Next Reality</strong> — 30 People to Watch in AR (2019)</li>
+<li class="rec" style="padding: 14px 0; border-bottom: 1px solid #D9D6CF; font-size: 15px; line-height: 1.5; color: #374151"><strong style="color: #1F2933">Next Reality</strong> — 30 People to Watch in AR (2019)</li>
 
-<li style="padding: 14px 0; border-bottom: 1px solid #D9D6CF; font-size: 15px; line-height: 1.5; color: #374151"><strong style="color: #1F2933">SXSW</strong> — Speaker on immersive storytelling</li>
+<li class="rec" style="padding: 14px 0; border-bottom: 1px solid #D9D6CF; font-size: 15px; line-height: 1.5; color: #374151"><strong style="color: #1F2933">SXSW</strong> — Speaker on immersive storytelling</li>
 
-<li style="padding: 14px 0; border-bottom: 1px solid #D9D6CF; font-size: 15px; line-height: 1.5; color: #374151"><strong style="color: #1F2933">United Nations, Geneva</strong> — Speaker; one of 20+ talks and workshops</li>
+<li class="rec" style="padding: 14px 0; border-bottom: 1px solid #D9D6CF; font-size: 15px; line-height: 1.5; color: #374151"><strong style="color: #1F2933">United Nations, Geneva</strong> — Speaker; one of 20+ talks and workshops</li>
 
 </ul>
 </div>
@@ -255,14 +341,14 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
 </div>
 </section>
 
-<section id="contact" style="background: #1F3A5F; color: #FFFFFF; margin-top: 88px">
+<section id="contact" class="contact">
 <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
 <div style="flex: 1 1 520px; min-width: 0">
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 48px; line-height: 1.1">Whatever you're building or leading, let's trade notes.</h2>
 <p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: #D6DEE8">Coffee or a good wine recommendation, I'm in.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px">
-<a href="https://linkedin.com/in/sotoray" style="color: #FFFFFF; padding: 6px 0">linkedin.com/in/sotoray</a>
+<a class="btn btn-light" href="https://linkedin.com/in/sotoray">Connect on LinkedIn <span class="arrow" aria-hidden="true">→</span></a>
 </div>
 </div>
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 32px 32px; font-size: 13px; color: #B8C4D3">© 2026 Raymond Soto · Arlington, VA</div>
@@ -275,6 +361,73 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#6B7280}
   function set(open){nav.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);btn.textContent=open?'CLOSE':'MENU';}
   btn.addEventListener('click',function(){set(!nav.classList.contains('open'));});
   nav.querySelectorAll('.navlinks a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+})();
+
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hero headline: word-by-word rise (screen readers still get the full sentence)
+  var h=document.querySelector('.hero-title');
+  if(h && !reduce){
+    var text=h.textContent; h.setAttribute('aria-label',text);
+    h.innerHTML=text.split(' ').map(function(w,i){
+      return '<span class="w" aria-hidden="true" style="animation-delay:'+(120+i*55)+'ms">'+w+'</span>';
+    }).join(' ');
+  }
+
+  // Scroll reveal with per-group stagger
+  var groups=[
+    ['section:not(.hero) > p:first-child, section h2',0],
+    ['.stat',90],['.card',110],['.xp',70],['.rec',60],['#speaking > div > p',0],['figure',120]
+  ];
+  groups.forEach(function(g){
+    var els=document.querySelectorAll(g[0]);
+    var byParent=new Map();
+    els.forEach(function(el){
+      if(el.closest('.hero')||el.classList.contains('reveal'))return;
+      var n=byParent.get(el.parentNode)||0; byParent.set(el.parentNode,n+1);
+      el.classList.add('reveal'); el.style.setProperty('--rd',(n*g[1])+'ms');
+    });
+  });
+
+  // Count-up for the highlight numbers
+  function countUp(el){
+    var to=+el.dataset.to,t0=null,dur=1400;
+    function step(t){t0=t0||t;var p=Math.min((t-t0)/dur,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
+    el.textContent='0'; requestAnimationFrame(step);
+  }
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting)return;
+        e.target.classList.add('in');
+        if(!reduce) e.target.querySelectorAll('.count').forEach(countUp);
+        io.unobserve(e.target);
+      });
+    },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+
+  // Sticky header state, reading progress, active section in nav
+  var header=document.querySelector('.site-header'),bar=header.querySelector('.progress');
+  var links=[].slice.call(document.querySelectorAll('.navlinks a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var ticking=false;
+  function onScroll(){
+    var y=window.scrollY,max=document.documentElement.scrollHeight-innerHeight;
+    header.classList.toggle('scrolled',y>8);
+    bar.style.transform='scaleX('+(max>0?y/max:0)+')';
+    var current=-1;
+    sections.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*0.4)current=i;});
+    if(y>=max-2)current=sections.length-1;
+    links.forEach(function(a,i){a.classList.toggle('active',i===current);});
+    ticking=false;
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+  addEventListener('resize',onScroll); onScroll();
 })();
 </script>
 </body>
